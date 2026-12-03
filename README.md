@@ -108,14 +108,14 @@ def fast_path() -> None: ...
 ```
 
 A worker picks its queues through pynenc's runner config, for example
-``PYNENC__CONFIGRUNNER__QUEUES=hpa,hyper``. Invocations are routed on
+`PYNENC__CONFIGRUNNER__QUEUES=hpa,hyper`. Invocations are routed on
 rustvello's Python lane with their task identity, so a runner only ever
 retrieves work of its own language and queue; priorities are kept per queue
 (RabbitMQ maps them onto message priorities).
 
 Requires a rustvello build that exposes the queue-aware broker bindings
-(``route_invocation_to_queue``, ``retrieve_invocation_from_queue``,
-``count_invocations_in_queues``), i.e. newer than the 0.5.0 wheel on PyPI.
+(`route_invocation_to_queue`, `retrieve_invocation_from_queue`,
+`count_invocations_in_queues`), i.e. newer than the 0.5.0 wheel on PyPI.
 
 ### Current limitations
 
@@ -124,12 +124,12 @@ Requires a rustvello build that exposes the queue-aware broker bindings
   implementations) because rustvello exposes no bindings for them yet;
   conditions, claims and heartbeats stay in Rust. Finalized atomic-service
   windows are mirrored into rustvello's timeline for its dashboard.
-- ``route_call`` is not composited in native mode: pynenc persists the new
+- `route_call` is not composited in native mode: pynenc persists the new
   invocation before routing, which rustvello's durable-submission rule treats
   as a legacy id. Status, result, exception, retry and reroute stay single
   FFI calls; retry and reroute register the task's routing in the Rust catalog
   first so they re-queue on the right queue.
-- ``parent_event_id`` lookups use an in-process index (rustvello's invocation
+- `parent_event_id` lookups use an in-process index (rustvello's invocation
   row has no such field yet).
 
 ## Architecture

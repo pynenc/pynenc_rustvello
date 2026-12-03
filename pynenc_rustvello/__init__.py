@@ -26,7 +26,7 @@ Note:
 
 import rustvello as _rv
 
-_MIN_RUSTVELLO = (0, 5, 0)
+_MIN_RUSTVELLO = (0, 5, 1)
 _ver = tuple(int(x) for x in _rv.__version__.split(".")[:3])
 if _ver < _MIN_RUSTVELLO:
     raise ImportError(
