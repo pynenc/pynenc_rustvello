@@ -858,7 +858,7 @@ tests = [
 
 [[package]]
 name = "pynenc-rustvello"
-version = "0.2.0"
+version = "0.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "pynenc" },
@@ -895,7 +895,7 @@ tests = [
 [package.metadata]
 requires-dist = [
     { name = "pynenc", specifier = ">=0.4.0" },
-    { name = "rustvello", specifier = ">=0.5.1" },
+    { name = "rustvello", specifier = ">=0.12.0,<0.13" },
 ]
 
 [package.metadata.requires-dev]
@@ -1161,15 +1161,15 @@ wheels = [
 
 [[package]]
 name = "rustvello"
-version = "0.11.0"
+version = "0.12.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/7a/04/5c2f56165c7367a43fca29750e517714cf598f2096084a9d0d47224bdcec/rustvello-0.11.0.tar.gz", hash = "sha256:f16af91e5adbb7454278693fb4f29359ae1862ee2facc36408f9d5624ed65380", size = 1277535, upload-time = "2026-12-02T22:20:04.675Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d6/28/d1d27331790adfae8c65c5f77816013204516be8ae08f7ba267791dc649c/rustvello-0.12.0.tar.gz", hash = "sha256:adfb789b4d0edefe64780e7b4f29ff792f8a75e14460427ceb3f8aeb4aaf8b5d", size = 1327191, upload-time = "2026-12-03T22:35:29.525Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/21/1f/43a16f732e33a2afee77f531bd81459a98ec071c95a808dd01f0efbd399f/rustvello-0.11.0-cp312-abi3-macosx_10_12_x86_64.whl", hash = "sha256:dfaf60f18387a5c783214d390471a1859413d7797ce6a7d120248818f4add7f1", size = 18287662, upload-time = "2026-12-02T22:19:51.553Z" },
-    { url = "https://files.pythonhosted.org/packages/53/00/b4901edc979fa534aa9f14d7b37e0fd8826d61c46d84b39c986b00a0fa45/rustvello-0.11.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:61a1cccf3c354b9f3c648844fd95176bcbb03d24df5765be30cdcc96bc801a25", size = 17148948, upload-time = "2026-12-02T22:19:54.182Z" },
-    { url = "https://files.pythonhosted.org/packages/e6/7b/c08bd23b4a7af2d4c781fb6e7af9b116b37da2aae8e87cbf33bdad52d8e6/rustvello-0.11.0-cp312-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:0b69b38e3f9a6b0d283f13e65f6effa871fffe959faafac8a64fd543097f17a5", size = 18677516, upload-time = "2026-12-02T22:19:56.504Z" },
-    { url = "https://files.pythonhosted.org/packages/94/86/cd975b065f62897e071bbd6a177e6529aef679b7e3e91c9e99ccc86a775c/rustvello-0.11.0-cp312-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:b07f0fa2c8b9586740ba3c773924bfc53fd550b5d7b8be59be03bafe0ed2f4e4", size = 17718963, upload-time = "2026-12-02T22:19:59.261Z" },
-    { url = "https://files.pythonhosted.org/packages/2c/ae/50faf4e4786b4ef436bb814c8a4de93c348cea7cc90abf6fff34f7ebba8c/rustvello-0.11.0-cp312-abi3-win_amd64.whl", hash = "sha256:cf65dad1c2a41111fd3f86423a7c3eef93d5890e99c32b19197b3a6dbac28c78", size = 18879875, upload-time = "2026-12-02T22:20:02.068Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/09/250315f89e637ec17cab40b805a4a43e2c5c2eb5651a61c1179ba6f40f3f/rustvello-0.12.0-cp312-abi3-macosx_10_12_x86_64.whl", hash = "sha256:6fa566de9105f4ae08e6daf163836606f2acb801375ae71099335571e6dedde1", size = 19179625, upload-time = "2026-12-03T22:35:16.296Z" },
+    { url = "https://files.pythonhosted.org/packages/03/c0/97d236f2a8e29794573309e081d7014ed0b6fb3a5983ea2c8cc23fa48d0b/rustvello-0.12.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:76b53baf3cc06db696a37cad017f3350199fefdf21c2941722650ab029c990d9", size = 17952023, upload-time = "2026-12-03T22:35:18.737Z" },
+    { url = "https://files.pythonhosted.org/packages/01/10/d07a71ff5f7dfc9b8e8c755294985aecaf66bef97087e5ba22c97739db3c/rustvello-0.12.0-cp312-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:4a89172323e8053507cc84e46739cce5c572bd00dec704a5083b5c294c673815", size = 19651969, upload-time = "2026-12-03T22:35:21.63Z" },
+    { url = "https://files.pythonhosted.org/packages/71/a2/13c84984dda44c5f4d45a4f8daf703d736784ec7fbc679cfab83f953a6a8/rustvello-0.12.0-cp312-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:03b8bf1a7bbc2122b43b0f9c6fb07b2a54ac45e54547170ebc86e062f1f8026a", size = 18660325, upload-time = "2026-12-03T22:35:24.315Z" },
+    { url = "https://files.pythonhosted.org/packages/42/3f/6d21e678378ebb705602bbad56b34d56f88175e20223a6b1c704492d8ce3/rustvello-0.12.0-cp312-abi3-win_amd64.whl", hash = "sha256:4982358ac673d0fdf3b86ca630353b437e443cf1b936c52484a85631ea611948", size = 19707961, upload-time = "2026-12-03T22:35:27.049Z" },
 ]
 
 [[package]]
