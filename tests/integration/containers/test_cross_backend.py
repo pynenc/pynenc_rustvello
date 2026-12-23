@@ -405,10 +405,13 @@ class TestClientDataStore:
         result = container_app.client_data_store._retrieve("test_key")
         assert result == "test_value"
 
-    def test_upsert_semantics(self, container_app: Pynenc) -> None:
+    def test_store_keeps_the_first_value(self, container_app: Pynenc) -> None:
+        # Keys are content hashes: a key always names the same value, so a
+        # second store of a key writes nothing (rustvello never rewrites a
+        # stored value).
         container_app.client_data_store._store("key", "v1")
         container_app.client_data_store._store("key", "v2")
-        assert container_app.client_data_store._retrieve("key") == "v2"
+        assert container_app.client_data_store._retrieve("key") == "v1"
 
     def test_retrieve_missing_raises(self, container_app: Pynenc) -> None:
         with pytest.raises(Exception):

@@ -280,14 +280,14 @@ class _RustvelloStateBackend(BaseStateBackend[Params, Result]):
                 runner_id=sr_runner_id,
                 timestamp=sr_ts,
             )
-            ih = InvocationHistory(
+            history_entry = InvocationHistory(
                 invocation_id=str(h["invocation_id"]),
                 status_record=sr,
                 runner_context_id=ctx_runner_id or "",
                 registered_by_inv_id=h.get("registered_by_inv_id"),
             )
-            ih._timestamp = hist_ts
-            result.append(ih)
+            history_entry._timestamp = hist_ts
+            result.append(history_entry)
         result.sort(key=lambda r: r.timestamp)
         return result
 
@@ -479,13 +479,13 @@ class _RustvelloStateBackend(BaseStateBackend[Params, Result]):
                 runner_id=sr_runner_id,
                 timestamp=sr_ts,
             )
-            ih = InvocationHistory(
+            history_entry = InvocationHistory(
                 invocation_id=str(h["invocation_id"]),
                 status_record=sr,
                 runner_context_id=ctx_runner_id or "",
             )
-            ih._timestamp = hist_ts
-            matching.append(ih)
+            history_entry._timestamp = hist_ts
+            matching.append(history_entry)
         matching.sort(key=lambda x: x.timestamp)
         for i in range(0, len(matching), batch_size):
             yield matching[i : i + batch_size]

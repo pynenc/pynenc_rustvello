@@ -39,8 +39,8 @@ For full Rust task execution, use
 pip install pynenc-rustvello
 ```
 
-Requires Python ≥ 3.12, [pynenc](https://github.com/pynenc/pynenc) ≥ 0.1.0,
-and [rustvello](https://github.com/pynenc/rustvello) ≥ 0.1.0.
+Requires Python ≥ 3.12, [pynenc](https://github.com/pynenc/pynenc) ≥ 0.4.0,
+and [rustvello](https://github.com/pynenc/rustvello) 0.12, 0.13 or 0.14.
 
 ## Quick Start
 
