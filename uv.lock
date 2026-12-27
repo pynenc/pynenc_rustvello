@@ -858,7 +858,7 @@ tests = [
 
 [[package]]
 name = "pynenc-rustvello"
-version = "0.3.0"
+version = "0.3.1"
 source = { editable = "." }
 dependencies = [
     { name = "pynenc" },
@@ -895,7 +895,7 @@ tests = [
 [package.metadata]
 requires-dist = [
     { name = "pynenc", specifier = ">=0.4.0" },
-    { name = "rustvello", specifier = ">=0.12.0,<0.15" },
+    { name = "rustvello", specifier = ">=0.12.0,<0.19" },
 ]
 
 [package.metadata.requires-dev]
