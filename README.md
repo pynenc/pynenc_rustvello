@@ -40,7 +40,7 @@ pip install pynenc-rustvello
 ```
 
 Requires Python ≥ 3.12, [pynenc](https://github.com/pynenc/pynenc) ≥ 0.4.0,
-and [rustvello](https://github.com/pynenc/rustvello) 0.12 to 0.18.
+and [rustvello](https://github.com/pynenc/rustvello) 0.12 to 0.19.
 
 ## Quick Start
 
