@@ -20,7 +20,6 @@ The plugin registers a `RustvelloBuilderPlugin` class that provides:
 
 - **6 full-stack methods** (`.rustvello_mem()`, `.rustvello_sqlite()`, etc.)
 - **8 per-component methods** (`.rustvello_redis_broker()`, etc.)
-- **1 runner method** (`.rust_runner()`)
 
 ## PyO3 Bridge
 
@@ -82,27 +81,14 @@ app = PynencBuilder().app_id("app").rustvello_redis(native=True).build()
 app = PynencBuilder().app_id("app").rustvello_redis(native=False).build()
 ```
 
-### Auto-Detection
+### With plain pynenc components
 
-The builder automatically selects the native orchestrator when **all**
-configured `*_cls` values start with `Rust`. If any component is a
-pure-Python backend, delegated mode is used to ensure compatibility.
+Native orchestration needs Rust for all five components. If one of them is a
+plain pynenc class, the orchestrator uses delegated mode by itself.
 
-## Runner Architecture
+## Runners
 
-Two runner types are available:
-
-| Runner             | Use Case                 | How It Works                                                                   |
-| ------------------ | ------------------------ | ------------------------------------------------------------------------------ |
-| `RustMemRunner`    | Pure-Rust task execution | Rust polls, executes, and stores — no Python in the hot path. Single-threaded. |
-| `RustPythonRunner` | Hybrid execution         | Python loop + Rust `run_one()` per invocation. Supports any Python task.       |
-
-Both runners share a `RustTaskRunnerBuilder` that wires the Rust backends
-from the app's existing component instances — the Python adapters expose
-their inner `_rust` handle so the runner can attach to the same backend
-without creating duplicate connections.
-
-See {doc}`runners` for detailed runner documentation.
+Tasks run on pynenc's own runners. See {doc}`runners`.
 
 ## Cross-System Hash Compatibility
 

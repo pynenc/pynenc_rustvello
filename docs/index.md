@@ -4,7 +4,7 @@
 
 `pynenc-rustvello` brings high-performance Rust implementations of all
 pynenc backend interfaces — broker, orchestrator, state backend, trigger
-store, client data store, and runner — across **6 storage backends**, with
+store and client data store — across **6 storage backends**, with
 optional **native Rust orchestration** for maximum throughput.
 
 ## Install
@@ -19,13 +19,13 @@ pip install pynenc-rustvello
 from pynenc import PynencBuilder
 
 # In-memory Rust backend (fastest for testing)
-app = PynencBuilder().app_id("my_app").rustvello_mem().build()
+app = PynencBuilder().app_id("my_app").rustvello_mem().thread_runner().build()
 
 @app.task
 def add(x: int, y: int) -> int:
     return x + y
 
-result = add(1, 2).result  # 3
+result = add(1, 2).result  # 3, once a worker runs it: see Runners
 ```
 
 ```python
@@ -34,7 +34,7 @@ app = (
     PynencBuilder()
     .app_id("my_app")
     .rustvello_redis(redis_url="redis://localhost:6379")
-    .rust_runner()
+    .thread_runner()
     .build()
 )
 ```
@@ -55,7 +55,7 @@ Install, builder methods, mixing backends, environment variables.
 :link: configuration
 :link-type: doc
 
-`ConfigRustRunner` fields — worker threads, heartbeats, recovery, scheduler.
+Connections to each database, and where the other settings are.
 :::
 
 :::{grid-item-card} Architecture
@@ -76,7 +76,7 @@ Per-backend details: Mem, SQLite, Redis, Postgres, MongoDB.
 :link: runners
 :link-type: doc
 
-`RustMemRunner` vs `RustPythonRunner`, performance tuning, dev mode.
+Which pynenc runner to choose, and how to start a worker.
 :::
 
 :::{grid-item-card} API Reference

@@ -73,9 +73,10 @@ class _RustvelloNativeOrchestrator(_RustvelloOrchestrator):
     def _ensure_rust_app(self) -> bool:
         """Lazily create a shared ``PyRustvello`` from pynenc's backend adapters.
 
-        Returns False when rustvello cannot compose these backends (for example a
-        broker class its ``from_backends`` extractor does not know); the hot paths
-        then run pynenc's Python-coordinated implementation instead of failing.
+        Returns False when rustvello cannot compose these backends (a pure-Python
+        pynenc component, or a broker class its ``from_backends`` extractor does not
+        know); the hot paths then run pynenc's Python-coordinated implementation
+        instead of failing.
 
         Every pynenc task known to the app is registered in the Rust task catalog
         with its effective queue and priority: the retry and reroute composites
@@ -86,15 +87,25 @@ class _RustvelloNativeOrchestrator(_RustvelloOrchestrator):
             return True
         if self._native_unavailable:
             return False
+        components = (
+            self.app.state_backend,
+            self.app.broker,
+            self.app.trigger,
+            self.app.client_data_store,
+        )
+        pure_python = [type(c).__name__ for c in components if not hasattr(c, "_rust")]
+        if pure_python:
+            self._native_unavailable = True
+            self.app.logger.info(
+                "rustvello native composites need Rust backends only, using Python coordination for: %s",
+                ", ".join(pure_python),
+            )
+            return False
         from rustvello import Rustvello
 
         try:
             rust_app = Rustvello.from_backends(
-                self._rust,
-                self.app.state_backend._rust,
-                self.app.broker._rust,
-                self.app.trigger._rust,
-                self.app.client_data_store._rust,
+                self._rust, *(component._rust for component in components)
             )
         except TypeError as exc:
             self._native_unavailable = True

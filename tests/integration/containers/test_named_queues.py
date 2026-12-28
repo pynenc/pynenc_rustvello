@@ -1,4 +1,4 @@
-"""Named queues on the container backends engine-cloud uses: MongoDB 3.6 and RabbitMQ.
+"""Named queues on MongoDB 3.6 and RabbitMQ.
 
 Mirrors a two-pool deployment: a general ``hpa`` queue and a high-concurrency
 ``hyper`` queue, with a runner that consumes only ``hyper``.
@@ -49,15 +49,16 @@ def _build(backend: str, request: pytest.FixtureRequest, app_id: str) -> PynencB
             app_id=app_id,
         )
         if backend == "mongo3+rabbitmq":
-            # engine-cloud's stack: Mongo 3.6 orchestrator/state, RabbitMQ transport
+            # MongoDB 3.6 keeps the statuses and results, RabbitMQ the queues
             builder = builder.rustvello_rabbitmq_broker(
                 rabbitmq_url=request.getfixturevalue("rabbitmq_url")
             )
         return builder
-    db_path = request.getfixturevalue("rabbitmq_sqlite_db_path")
+    # rustvello runs RabbitMQ next to MongoDB or memory only
     return (
         PynencBuilder()
-        .rustvello_sqlite(sqlite_db_path=db_path, app_id=app_id)
+        .rustvello_mem()
+        .app_id(app_id)
         .rustvello_rabbitmq_broker(rabbitmq_url=request.getfixturevalue("rabbitmq_url"))
     )
 

@@ -69,7 +69,7 @@ app = (
     PynencBuilder()
     .app_id("app")
     .rustvello_redis(redis_url="redis://localhost:6379")
-    .rust_runner()
+    .thread_runner()
     .build()
 )
 ```
@@ -100,7 +100,7 @@ app = (
     PynencBuilder()
     .app_id("app")
     .rustvello_postgres(postgres_url="postgresql://user:pass@localhost/pynenc")
-    .rust_runner()
+    .thread_runner()
     .build()
 )
 ```
@@ -134,7 +134,7 @@ app = (
     PynencBuilder()
     .app_id("app")
     .rustvello_mongo(mongo_url="mongodb://localhost:27017", mongo_db_name="pynenc")
-    .rust_runner()
+    .thread_runner()
     .build()
 )
 ```
@@ -179,7 +179,9 @@ pynenc-mongo's `.mongo()` (`url`, `db`, `host`, `port`, `username`,
 
 RabbitMQ is available **only as a broker** — it does not provide
 orchestrator, state backend, trigger, or client data store implementations.
-Combine it with another backend for the remaining components.
+Combine it with MongoDB, which keeps the statuses and the results, or with the memory backend for
+tests. Since rustvello 0.16.3 a worker refuses RabbitMQ next to SQLite, PostgreSQL or Redis: those
+need the queue in the same database.
 
 **Builder:**
 
@@ -187,12 +189,12 @@ Combine it with another backend for the remaining components.
 app = (
     PynencBuilder()
     .app_id("app")
-    .rustvello_redis()               # all components on Redis
+    .rustvello_mongo(mongo_url="mongodb://localhost:27017")  # everything else on MongoDB
     .rustvello_rabbitmq_broker(       # override broker to RabbitMQ
         rabbitmq_url="amqp://guest:guest@localhost/",
         rabbitmq_prefix="my_app",
     )
-    .rust_runner()
+    .thread_runner()
     .build()
 )
 ```
