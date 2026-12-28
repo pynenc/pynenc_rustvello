@@ -42,15 +42,15 @@ app = (
 
 Set **all** backend components to the same storage engine in one call.
 
-| Method                                                      | Parameters                                                                    | Description                                |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------ |
-| `.rustvello(backend, native, **kw)`                         | `backend`: str, `native`: bool = True                                         | Generic entry point                        |
-| `.rustvello_mem(native)`                                    | `native`: bool = True                                                         | All components in-memory                   |
-| `.rustvello_sqlite(sqlite_db_path, native, **kw)`           | `sqlite_db_path`: str \| None, `native`: bool = True                          | All components on SQLite                   |
-| `.rustvello_redis(redis_url, native, **kw)`                 | `redis_url`: str \| None, `native`: bool = True                               | All components on Redis                    |
-| `.rustvello_postgres(postgres_url, native, **kw)`           | `postgres_url`: str \| None, `native`: bool = True                            | All components on Postgres                 |
-| `.rustvello_mongo(mongo_url, mongo_db_name, native, **kw)`  | `mongo_url`: str \| None, `mongo_db_name`: str \| None, `native`: bool = True | All on MongoDB                             |
-| `.rustvello_mongo3(mongo_url, mongo_db_name, native, **kw)` | same as `.rustvello_mongo`                                                    | All on MongoDB 3.6+ legacy                 |
+| Method                                                      | Parameters                                                                    | Description                |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------- |
+| `.rustvello(backend, native, **kw)`                         | `backend`: str, `native`: bool = True                                         | Generic entry point        |
+| `.rustvello_mem(native)`                                    | `native`: bool = True                                                         | All components in-memory   |
+| `.rustvello_sqlite(sqlite_db_path, native, **kw)`           | `sqlite_db_path`: str \| None, `native`: bool = True                          | All components on SQLite   |
+| `.rustvello_redis(redis_url, native, **kw)`                 | `redis_url`: str \| None, `native`: bool = True                               | All components on Redis    |
+| `.rustvello_postgres(postgres_url, native, **kw)`           | `postgres_url`: str \| None, `native`: bool = True                            | All components on Postgres |
+| `.rustvello_mongo(mongo_url, mongo_db_name, native, **kw)`  | `mongo_url`: str \| None, `mongo_db_name`: str \| None, `native`: bool = True | All on MongoDB             |
+| `.rustvello_mongo3(mongo_url, mongo_db_name, native, **kw)` | same as `.rustvello_mongo`                                                    | All on MongoDB 3.6+ legacy |
 
 The `native` parameter controls orchestrator mode. See
 {doc}`architecture` for details on native vs delegated orchestration.

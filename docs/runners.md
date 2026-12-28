@@ -6,12 +6,12 @@ the plugin works with all of them.
 
 ## Choose a runner
 
-| Builder method                 | How tasks run                                      |
-| ------------------------------ | -------------------------------------------------- |
-| `.thread_runner()`             | Threads in one process                             |
-| `.multi_thread_runner()`       | Several processes, each with threads               |
-| `.process_runner()`            | One new process per task                           |
-| `.persistent_process_runner()` | A fixed number of processes that stay alive        |
+| Builder method                 | How tasks run                               |
+| ------------------------------ | ------------------------------------------- |
+| `.thread_runner()`             | Threads in one process                      |
+| `.multi_thread_runner()`       | Several processes, each with threads        |
+| `.process_runner()`            | One new process per task                    |
+| `.persistent_process_runner()` | A fixed number of processes that stay alive |
 
 ```python
 from pynenc import PynencBuilder
