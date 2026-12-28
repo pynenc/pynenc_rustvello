@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/pynenc/pynenc_rustvello/main/docs/_static/logo.png" alt="Pynenc Rustvello plugin" width="300">
+</p>
+
 # pynenc-rustvello
 
 [![CombinedTests](https://github.com/pynenc/pynenc_rustvello/actions/workflows/combined_tests.yml/badge.svg)](https://github.com/pynenc/pynenc_rustvello/actions/workflows/combined_tests.yml)
