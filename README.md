@@ -40,7 +40,7 @@ pip install pynenc-rustvello
 ```
 
 Requires Python ≥ 3.12, [pynenc](https://github.com/pynenc/pynenc) ≥ 0.4.0,
-and [rustvello](https://github.com/pynenc/rustvello) 0.12 to 0.19.
+and [rustvello](https://github.com/pynenc/rustvello) 0.12 to 0.20.
 
 ## Quick Start
 
@@ -61,6 +61,7 @@ app = (
     PynencBuilder()
     .app_id("my_app")
     .rustvello_redis(redis_url="redis://localhost:6379")
+    .thread_runner()
     .build()
 )
 
@@ -68,22 +69,27 @@ app = (
 def add(x: int, y: int) -> int:
     return x + y
 
-result = add(1, 2).result  # 3
+result = add(1, 2).result  # 3, once a worker runs it
+```
+
+Start a worker, with the code above in `tasks.py`:
+
+```bash
+pynenc --app tasks.app runner start
 ```
 
 ### Mixing Backends
 
-Combine different storage backends per component:
+The queue, the statuses and the results change together, so they must be in the
+same database. The exception is RabbitMQ: it can be the queue next to MongoDB, or
+next to the in-memory backend for tests. Rustvello refuses other mixes of the three.
 
 ```python
 app = (
     PynencBuilder()
     .app_id("my_app")
-    .rustvello_redis_broker(redis_url="redis://localhost:6379")
-    .rustvello_postgres_state(postgres_url="postgresql://localhost/mydb")
-    .rustvello_postgres_orchestrator(postgres_url="postgresql://localhost/mydb")
-    .rustvello_redis_trigger(redis_url="redis://localhost:6379")
-    .rustvello_redis_cds(redis_url="redis://localhost:6379")
+    .rustvello_mongo(mongo_url="mongodb://localhost:27017")
+    .rustvello_rabbitmq_broker(rabbitmq_url="amqp://guest:guest@localhost/")
     .build()
 )
 ```

@@ -69,7 +69,7 @@ app = (
     PynencBuilder()
     .app_id("app")
     .rustvello_redis(redis_url="redis://localhost:6379")
-    .rust_runner()
+    .thread_runner()
     .build()
 )
 ```
@@ -100,7 +100,7 @@ app = (
     PynencBuilder()
     .app_id("app")
     .rustvello_postgres(postgres_url="postgresql://user:pass@localhost/pynenc")
-    .rust_runner()
+    .thread_runner()
     .build()
 )
 ```
@@ -134,7 +134,7 @@ app = (
     PynencBuilder()
     .app_id("app")
     .rustvello_mongo(mongo_url="mongodb://localhost:27017", mongo_db_name="pynenc")
-    .rust_runner()
+    .thread_runner()
     .build()
 )
 ```
@@ -194,7 +194,7 @@ app = (
         rabbitmq_url="amqp://guest:guest@localhost/",
         rabbitmq_prefix="my_app",
     )
-    .rust_runner()
+    .thread_runner()
     .build()
 )
 ```

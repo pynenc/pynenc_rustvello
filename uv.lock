@@ -895,7 +895,7 @@ tests = [
 [package.metadata]
 requires-dist = [
     { name = "pynenc", specifier = ">=0.4.0" },
-    { name = "rustvello", specifier = ">=0.12.0,<0.20" },
+    { name = "rustvello", specifier = ">=0.12.0,<0.21" },
 ]
 
 [package.metadata.requires-dev]
@@ -1161,15 +1161,15 @@ wheels = [
 
 [[package]]
 name = "rustvello"
-version = "0.19.0"
+version = "0.20.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/22/c3/c5ceb4e6210e10143f417160c8b5033a2331536eac716e3090ac3d2fae47/rustvello-0.19.0.tar.gz", hash = "sha256:2e4a2ec4e6bfa0f7a0cd7c878975f6b5d9c518f864a041e5d653fba1d74c5c20", size = 1769370, upload-time = "2026-12-28T10:52:28.603Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bc/e1/ddbc00cd48f24d5185d8ba93f9e1cb0c2f4294bd3e3b2faf31a95a45b0d9/rustvello-0.20.0.tar.gz", hash = "sha256:15f274f64409ba026389b429b39794e5bc85e7c688a537f9449b87ce7e6a1a7b", size = 2056324, upload-time = "2026-12-28T21:21:56.411Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/57/2a/7aff3ac2c413fb43ce2aa76782066487d6c4d450d44163530b23654e70d0/rustvello-0.19.0-cp312-abi3-macosx_10_12_x86_64.whl", hash = "sha256:e2b746722a2831afebe877ba4664f254d78c82da4fe02b1d90474dda23531523", size = 21162638, upload-time = "2026-12-28T10:52:51.908Z" },
-    { url = "https://files.pythonhosted.org/packages/2e/9f/8b98d3afe5637321fdf5dcac52c76f0bd840e0497809b36c702be7b5325d/rustvello-0.19.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:427a0836ece93572b0ffb035a17f4d120b85369f7a7f3bf4ac994ed6c288bd0f", size = 19836774, upload-time = "2026-12-28T10:52:19.31Z" },
-    { url = "https://files.pythonhosted.org/packages/b4/d9/88f96102b352e3e4f55e914abd6cd1715d2a1de1017e5d8c90f6c5904839/rustvello-0.19.0-cp312-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:4889eae4d414cd086150e27d295165cd40ff919e4f52e90e710338051a152e8b", size = 21670268, upload-time = "2026-12-28T10:52:21.984Z" },
-    { url = "https://files.pythonhosted.org/packages/ef/c6/84f061e48a609d408bc390f116481f54cd752abdfcbc5b2ebe061b7a6937/rustvello-0.19.0-cp312-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:6e607f14579b80ac254780d4cbb4f2daa2c079cdb3914827bc804b67e84c9eb4", size = 20597444, upload-time = "2026-12-28T10:52:24.262Z" },
-    { url = "https://files.pythonhosted.org/packages/ea/c7/36acab660badb9731c91aba615bf51d2d1f50da623ce8b2e08ef9b826de6/rustvello-0.19.0-cp312-abi3-win_amd64.whl", hash = "sha256:33697451e26b24ca8ecbc4a763594de845b415b00b81fd5a3539131ed7d77a1f", size = 21918563, upload-time = "2026-12-28T10:52:26.616Z" },
+    { url = "https://files.pythonhosted.org/packages/ef/17/2f9deba437dc16cf1dd02d8164c047b963c91f1dacc1bce343e9a379a144/rustvello-0.20.0-cp312-abi3-macosx_10_12_x86_64.whl", hash = "sha256:409f8770ef693ef4e559f5394d5c7e3de937564b9dbe4f39ddbc194666409510", size = 22087244, upload-time = "2026-12-28T21:23:05.606Z" },
+    { url = "https://files.pythonhosted.org/packages/ff/fe/e11abd784995aa4998848b65e95711cd80441d4a88c13c127b141776c458/rustvello-0.20.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:03d73a588637ff942dab0c1413b47e322c2ca8f47aaeeced36b46ec53f36bde7", size = 20699097, upload-time = "2026-12-28T21:21:46.113Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/3b/59d638d90be799ba807499591ce9fc31ab9d7cce22c706e83daa992dc788/rustvello-0.20.0-cp312-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:091dd45be652961c18f654ba083e9a22e960e435d07d427be9d74b67c3a658c1", size = 22612837, upload-time = "2026-12-28T21:21:49.335Z" },
+    { url = "https://files.pythonhosted.org/packages/47/ef/d87ce8256d251ee3bc0f77b13062d87189217ea8f41697528330f2303978/rustvello-0.20.0-cp312-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:c7691da4fae6637bd5581a228d60de9c38a7a3e2f9f89722dea07b1a1f7b5216", size = 21474332, upload-time = "2026-12-28T21:21:51.745Z" },
+    { url = "https://files.pythonhosted.org/packages/64/a6/7c32a83fd57aed9b4f0b1c23a133aa09b4ef0a5a7dbe6b0046dbac6615ae/rustvello-0.20.0-cp312-abi3-win_amd64.whl", hash = "sha256:e940f80ac953562ca56730032e95d3ac6fddf4bd819fca3492ab7675680ed176", size = 22880267, upload-time = "2026-12-28T21:21:54.04Z" },
 ]
 
 [[package]]

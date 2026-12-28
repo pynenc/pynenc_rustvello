@@ -3,8 +3,8 @@
 ## Requirements
 
 - Python ≥ 3.12
-- [pynenc](https://github.com/pynenc/pynenc) 0.12 to 0.18
-- [rustvello](https://github.com/pynenc/rustvello) 0.12 to 0.19
+- [pynenc](https://github.com/pynenc/pynenc) 0.4.0 or newer
+- [rustvello](https://github.com/pynenc/rustvello) 0.12 to 0.20
 
 ## Install
 
@@ -31,7 +31,7 @@ app = (
     PynencBuilder()
     .app_id("my_app")
     .rustvello_redis(redis_url="redis://localhost:6379")
-    .rust_runner()
+    .thread_runner()
     .build()
 )
 ```
@@ -51,7 +51,6 @@ Set **all** backend components to the same storage engine in one call.
 | `.rustvello_postgres(postgres_url, native, **kw)`           | `postgres_url`: str \| None, `native`: bool = True                            | All components on Postgres                 |
 | `.rustvello_mongo(mongo_url, mongo_db_name, native, **kw)`  | `mongo_url`: str \| None, `mongo_db_name`: str \| None, `native`: bool = True | All on MongoDB                             |
 | `.rustvello_mongo3(mongo_url, mongo_db_name, native, **kw)` | same as `.rustvello_mongo`                                                    | All on MongoDB 3.6+ legacy                 |
-| `.rust_runner()`                                            | —                                                                             | Switch runner to Rust (`RustPythonRunner`) |
 
 The `native` parameter controls orchestrator mode. See
 {doc}`architecture` for details on native vs delegated orchestration.
@@ -74,65 +73,24 @@ engines. Existing per-component selections are preserved.
 
 ## Mixing Backends
 
-Combine different storage backends per component:
+The queue, the statuses and the results change together, so they must be in the
+same database. The exception is RabbitMQ: it can be the queue next to MongoDB, or
+next to the in-memory backend for tests. Rustvello refuses other mixes of the three.
 
 ```python
 app = (
     PynencBuilder()
     .app_id("my_app")
-    .rustvello_redis_broker(redis_url="redis://localhost:6379")
-    .rustvello_postgres_state(postgres_url="postgresql://localhost/mydb")
-    .rustvello_postgres_orchestrator(postgres_url="postgresql://localhost/mydb")
-    .rustvello_redis_trigger(redis_url="redis://localhost:6379")
-    .rustvello_redis_cds(redis_url="redis://localhost:6379")
-    .rust_runner()
+    .rustvello_mongo(mongo_url="mongodb://localhost:27017")
+    .rustvello_rabbitmq_broker(rabbitmq_url="amqp://guest:guest@localhost/")
+    .thread_runner()
     .build()
 )
 ```
 
-:::{note}
-When mixing backends, the native orchestrator auto-detection still works.
-If **all** configured `*_cls` values start with `Rust`, the native
-orchestrator is selected automatically.
-:::
+A component of plain pynenc, for example its in-memory client data store, can
+also stand beside the Rust ones. The orchestrator then coordinates in Python.
 
-## Environment Variables
+## Settings
 
-All pynenc settings can be overridden with environment variables using
-the `PYNENC_{SETTING_UPPERCASE}` pattern:
-
-```bash
-export PYNENC_REDIS_URL="redis://localhost:6379"
-export PYNENC_POSTGRES_URL="postgresql://localhost/mydb"
-export PYNENC_NUM_WORKERS=4
-export PYNENC_IDLE_SLEEP_MS=50
-```
-
-## Docker Compose Example
-
-A multi-service setup with Redis broker and Postgres storage:
-
-```yaml
-services:
-  app:
-    build: .
-    environment:
-      - PYNENC_REDIS_URL=redis://redis:6379
-      - PYNENC_POSTGRES_URL=postgresql://postgres:5432/pynenc
-    depends_on:
-      - redis
-      - postgres
-
-  redis:
-    image: redis:7-alpine
-    ports:
-      - "6379:6379"
-
-  postgres:
-    image: postgres:16-alpine
-    environment:
-      POSTGRES_DB: pynenc
-      POSTGRES_PASSWORD: dev
-    ports:
-      - "5432:5432"
-```
+See {doc}`configuration`.
