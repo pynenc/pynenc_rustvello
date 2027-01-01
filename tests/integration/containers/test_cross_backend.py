@@ -853,6 +853,8 @@ class TestOrchestratorExtensions:
         config_json = json.dumps(
             {
                 "max_retries": 0,
+                "queue": "default",
+                "priority": 0.0,
                 "retry_for_errors": [],
                 "concurrency_control": "Task",
                 "running_concurrency": 1,
@@ -871,10 +873,11 @@ class TestOrchestratorExtensions:
             config_json,
         )
         assert allowed is False
-        # Remove from CC index → should be allowed again
-        container_app.orchestrator._rust.remove_from_concurrency_index(
-            str(inv.invocation_id)
-        )
+        # An open run counts. Once it has ended, the next one is allowed
+        for status in (InvocationStatus.RUNNING, InvocationStatus.SUCCESS):
+            container_app.orchestrator.set_invocation_status(
+                inv.invocation_id, status, ctx
+            )
         allowed2 = container_app.orchestrator._rust.check_running_concurrency(
             str(add.task_id.module),
             str(add.task_id.func_name),
@@ -902,6 +905,8 @@ class TestOrchestratorExtensions:
         config_json = json.dumps(
             {
                 "max_retries": 0,
+                "queue": "default",
+                "priority": 0.0,
                 "retry_for_errors": [],
                 "concurrency_control": "Argument",
                 "running_concurrency": 1,
@@ -951,6 +956,8 @@ class TestOrchestratorExtensions:
         config_json = json.dumps(
             {
                 "max_retries": 0,
+                "queue": "default",
+                "priority": 0.0,
                 "retry_for_errors": [],
                 "concurrency_control": "Argument",
                 "running_concurrency": 1,
