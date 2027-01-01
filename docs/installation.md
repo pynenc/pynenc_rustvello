@@ -4,7 +4,7 @@
 
 - Python ≥ 3.12
 - [pynenc](https://github.com/pynenc/pynenc) 0.4.0 or newer
-- [rustvello](https://github.com/pynenc/rustvello) 0.12 to 0.20
+- [rustvello](https://github.com/pynenc/rustvello) 0.12 to 0.21
 
 ## Install
 
